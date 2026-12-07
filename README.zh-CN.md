@@ -1,8 +1,8 @@
 # VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation
 
-**面向多任务 VLA 策略整合的在线蒸馏。** Student 使用自己在 LIBERO 中采集的 rollout；按任务路由的冻结专家 Teacher 在中间 flow 状态提供 transition target。本 release 提供 global step 500 的 Pi0.5 Student 完整 checkpoint，包含训练后的 language-model-only LoRA（rank 32）。
+**面向多任务 VLA 策略整合的在线蒸馏。** Student 使用自己在 LIBERO 中采集的 rollout；按任务路由的冻结专家 Teacher 在中间 flow 状态提供 transition target。本仓库当前开源 [VLA-MOPD 论文](https://arxiv.org/abs/2611.12286)中的 **LIBERO** 训练/评测代码、配置文件及 global step 500 的 Pi0.5 Student 完整 checkpoint（包含训练后的 language-model-only LoRA，rank 32，及完整 action expert）。
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [方法和评测详情](docs/opd-gs500.md) · [训练配置](examples/embodiment/config/opd/libero/)
+[论文 (arXiv:2611.12286)](https://arxiv.org/abs/2611.12286) · [Hugging Face 模型合集](https://huggingface.co/collections/yxuan1234/vla-mopd-libero-models-6aef8082e68b1425f09b28cc) · [English](README.md) · [简体中文](README.zh-CN.md) · [方法和评测详情](docs/opd-gs500.md) · [训练配置](examples/embodiment/config/opd/libero/)
 
 ## 框架图
 
@@ -125,4 +125,17 @@ suite 调度、episode horizon、训练步数和每 50 步保存 checkpoint 均�
 
 通用评测流程见 [RLinf LIBERO 评测指南](https://rlinf.readthedocs.io/zh-cn/latest/rst_source/evaluations/guides/libero.html)，checkpoint 设置和具体命令见 [VLA-MOPD 评测详情](docs/opd-gs500.md)。评测入口会恢复完整 checkpoint 并在内存中 merge LoRA。
 
-本实现基于 [RLinf](https://github.com/RLinf/RLinf)；上游框架论文见 [RLinf paper](https://arxiv.org/abs/2509.15965)。VLA-MOPD 预印本发布后会补充论文链接。
+## 引用
+
+如果本工作对你的研究有帮助，欢迎引用：
+
+```bibtex
+@article{lv2026vlamopd,
+  title={VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation},
+  author={Lv, Yongxuan and Fang, Zhen and Man, Lichen and Li, Hao and Li, Pu and Wang, Hengyi and Cao, Langfeng and Chen, Lin and Huang, Jie and Su, Xiu and You, Shan and Wang, Fei and Zhao, Feng},
+  journal={arXiv preprint arXiv:2611.12286},
+  year={2026}
+}
+```
+
+本实现基于 [RLinf](https://github.com/RLinf/RLinf)；上游框架论文见 [RLinf paper](https://arxiv.org/abs/2509.15965)。

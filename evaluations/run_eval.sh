@@ -221,7 +221,7 @@ if [ "${BENCHMARK}" != "realworld" ]; then
     setup_sim_env
 fi
 
-if [ "${RESTART_RAY:-1}" = "1" ]; then
+if [ "${RESTART_RAY:-0}" = "1" ]; then
     cleanup_ray
     start_ray
 fi

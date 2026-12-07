@@ -1,11 +1,10 @@
 # @package _global_
 
-# 实验2: spatial OPD + object Self-KL 锚定
-# - student 在 spatial (task 0-9) + object (task 10-19) 都 rollout
-#   * spatial -> teacher_sog (PPO-LIBERO-130) 蒸馏
-#   * object  -> reference_base_sft (Self-KL, base SFT 当 teacher) 锚定保护
-# - rollout_epoch = 2, save_interval = 50, max_steps = 1000, 训练不开 eval
-# - object 被锚定 -> 不忘; 与纯OPD对比即 Self-KL 保护效果
+# Teacher-as-reference OPD: Spatial adaptation with Object retention.
+# - Student collects online rollouts on Spatial (tasks 0-9) and Object (tasks 10-19):
+#   * spatial -> teacher_sog (PPO specialist) for Spatial adaptation
+#   * object  -> reference_base_sft_object (frozen Base SFT) for Object retention
+# - rollout_epoch = 2, save_interval = 50, max_steps = 1000, eval disabled during training.
 
 defaults:
   - /env/libero_130@env.train

@@ -27,12 +27,12 @@ bash examples/embodiment/run_embodiment.sh \
   env.train.video_cfg.save_video=false
 ```
 
-`run_embodiment.sh` activates `VENV_PATH`, starts Ray when `RESTART_RAY=1`,
-creates the timestamped log directory, and invokes Hydra. Do not start a
-second such job on the same host while it is using the same Ray port.
-The example assumes an existing cluster and an explicitly exported
-`RAY_ADDRESS=127.0.0.1:YOUR_RAY_PORT`. `RESTART_RAY=1` invokes the wrapper's
-global Ray cleanup; use `RESTART_RAY=0` for an existing shared-machine cluster.
+`run_embodiment.sh` activates `VENV_PATH` (when set or when `.venv-libero` exists),
+starts Ray only when `RESTART_RAY=1` (defaults to `0`), creates the timestamped log
+directory, and invokes Hydra. Do not start a second such job on the same host while it
+is using the same Ray port. The example assumes an existing cluster and an explicitly
+exported `RAY_ADDRESS=127.0.0.1:YOUR_RAY_PORT`. `RESTART_RAY=1` invokes the wrapper's
+global Ray cleanup; keep `RESTART_RAY=0` for an existing shared-machine cluster.
 
 ## LIBERO OPD configs
 

@@ -1,8 +1,8 @@
 # VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation
 
-**On-policy distillation for multi-task VLA policy consolidation.** The Student collects its own LIBERO rollouts; task-routed frozen specialists provide transition targets at intermediate flow states. The release includes the global-step-500 Pi0.5 Student checkpoint with a trained language-model-only LoRA adapter (rank 32).
+**On-policy distillation for multi-task VLA policy consolidation.** The Student collects its own LIBERO rollouts; task-routed frozen specialists provide transition targets at intermediate flow states. This repository currently releases the **LIBERO** training/evaluation code, configs, and the global-step-500 Pi0.5 Student checkpoint (trained language-model-only LoRA adapter, rank 32, plus full action expert) from our [VLA-MOPD paper](https://arxiv.org/abs/2611.12286).
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Method and evaluation details](docs/opd-gs500.md) · [Training configs](examples/embodiment/config/opd/libero/)
+[Paper (arXiv:2611.12286)](https://arxiv.org/abs/2611.12286) · [Hugging Face Models](https://huggingface.co/collections/yxuan1234/vla-mopd-libero-models-6aef8082e68b1425f09b28cc) · [English](README.md) · [简体中文](README.zh-CN.md) · [Method and evaluation details](docs/opd-gs500.md) · [Training configs](examples/embodiment/config/opd/libero/)
 
 ## Framework
 
@@ -128,4 +128,17 @@ from the four-suite gs500 consolidation run. See [reference routing details](doc
 
 See the [RLinf LIBERO evaluation guide](https://rlinf.readthedocs.io/en/latest/rst_source/evaluations/guides/libero.html) for the evaluation workflow and [VLA-MOPD evaluation details](docs/opd-gs500.md) for checkpoint setup and commands. The evaluator restores the full checkpoint and merges LoRA in memory.
 
-This implementation is built on [RLinf](https://github.com/RLinf/RLinf); see the [RLinf paper](https://arxiv.org/abs/2509.15965) for the upstream framework. The VLA-MOPD preprint link will be added when available.
+## Citation
+
+If you find VLA-MOPD useful in your research, please consider citing:
+
+```bibtex
+@article{lv2026vlamopd,
+  title={VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation},
+  author={Lv, Yongxuan and Fang, Zhen and Man, Lichen and Li, Hao and Li, Pu and Wang, Hengyi and Cao, Langfeng and Chen, Lin and Huang, Jie and Su, Xiu and You, Shan and Wang, Fei and Zhao, Feng},
+  journal={arXiv preprint arXiv:2611.12286},
+  year={2026}
+}
+```
+
+This implementation is built on [RLinf](https://github.com/RLinf/RLinf); see the [RLinf paper](https://arxiv.org/abs/2509.15965) for the upstream framework.

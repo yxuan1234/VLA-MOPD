@@ -60,7 +60,7 @@ start_ray() {
     sleep 5
 }
 
-if [ "${RESTART_RAY:-1}" = "1" ]; then
+if [ "${RESTART_RAY:-0}" = "1" ]; then
     cleanup_ray
     start_ray
 fi

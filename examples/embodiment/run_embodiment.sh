@@ -9,14 +9,16 @@ export RAY_BIN="${RAY_BIN:-ray}"
 export RAY_PORT="${RAY_PORT:-6669}"
 export DASHBOARD_PORT="${DASHBOARD_PORT:-8992}"
 export RAY_START_LOG="${REPO_PATH}/logs/ray_start.log"
-export VENV_PATH="${VENV_PATH:-${REPO_PATH}/.venv-libero}"
-
-if [ -f "${VENV_PATH}/bin/activate" ]; then
-    # Use the project Libreo/OpenPI environment unless the caller overrides VENV_PATH.
-    source "${VENV_PATH}/bin/activate"
-else
-    echo "[ERROR] Python virtualenv not found: ${VENV_PATH}"
-    exit 1
+if [ -n "${VENV_PATH:-}" ]; then
+    if [ -f "${VENV_PATH}/bin/activate" ]; then
+        source "${VENV_PATH}/bin/activate"
+    else
+        echo "[ERROR] Python virtualenv not found: ${VENV_PATH}"
+        exit 1
+    fi
+elif [ -f "${REPO_PATH}/.venv-libero/bin/activate" ]; then
+    # Use the project LIBERO/OpenPI environment if present.
+    source "${REPO_PATH}/.venv-libero/bin/activate"
 fi
 
 cd "${REPO_PATH}"
@@ -71,7 +73,7 @@ start_ray() {
     sleep 5
 }
 
-if [ "${RESTART_RAY:-1}" = "1" ]; then
+if [ "${RESTART_RAY:-0}" = "1" ]; then
     cleanup_ray
     start_ray
 fi

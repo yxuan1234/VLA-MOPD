@@ -10,7 +10,7 @@ hydra:
 cluster:
   num_nodes: 1
   component_placement:
-    "env,rollout": all
+    "env,rollout": ${oc.env:OPD_GPU_PLACEMENT,all}
 runner:
   task_type: embodied_eval
   logger:
@@ -46,7 +46,7 @@ rollout:
   enable_offload: false
   pipeline_stage_num: 1
   model:
-    model_path: ${oc.env:PI05_SPATIAL_TEACHER_DIR}
+    model_path: ${oc.env:PI05_SOG_TEACHER_DIR}
     model_type: openpi
     lora_scope: language_model
     num_action_chunks: 10
