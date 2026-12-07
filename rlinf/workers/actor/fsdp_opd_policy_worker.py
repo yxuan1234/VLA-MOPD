@@ -166,8 +166,6 @@ class EmbodiedOPDFSDPPolicy(EmbodiedFSDPActor):
             merged_batch = concat_batch(merged_batch, batch)
         return merged_batch
 
-
-
     def _index_train_samples(
         self, nested_dict: dict[str, torch.Tensor], indices: torch.Tensor
     ) -> dict[str, torch.Tensor]:

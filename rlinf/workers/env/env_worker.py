@@ -111,9 +111,7 @@ class EnvWorker(Worker):
             self._build_train_rollout_epoch_schedule() if self.enable_train else []
         )
         self.actor_dst_ranks = (
-            self._setup_actor_dst_ranks()
-            if self.train_rollout_epoch_schedule
-            else []
+            self._setup_actor_dst_ranks() if self.train_rollout_epoch_schedule else []
         )
 
         self.train_enable_offload = (
@@ -196,11 +194,7 @@ class EnvWorker(Worker):
                 )
 
             max_steps_per_rollout_epoch = int(block_cfg["max_steps_per_rollout_epoch"])
-            if (
-                max_steps_per_rollout_epoch
-                % self.model_cfg.num_action_chunks
-                != 0
-            ):
+            if max_steps_per_rollout_epoch % self.model_cfg.num_action_chunks != 0:
                 raise ValueError(
                     "rollout_epoch_schedule["
                     f"{block_idx}].max_steps_per_rollout_epoch="

@@ -16,8 +16,8 @@ import logging
 import os
 from typing import Callable, Optional
 
-from omegaconf import DictConfig
 import torch
+from omegaconf import DictConfig
 
 from rlinf.config import EMBODIED_MODEL, SupportedModel, torch_dtype_from_precision
 from rlinf.scheduler import Worker
@@ -302,9 +302,7 @@ def get_model(cfg: DictConfig):
                 # This is a second guard against matching similarly named
                 # modules in SigLIP when language-only LoRA is requested.
                 exclude_modules=(
-                    r".*vision_tower.*"
-                    if lora_scope == "language_model"
-                    else None
+                    r".*vision_tower.*" if lora_scope == "language_model" else None
                 ),
                 init_lora_weights="gaussian",
             )
@@ -356,9 +354,7 @@ def _reload_fsdp_checkpoint_after_lora(model, cfg: DictConfig) -> None:
     for full_weights_path in full_weights_candidates:
         if os.path.exists(full_weights_path):
             model_state_dict = torch.load(full_weights_path, map_location="cpu")
-            checkpoint_lora_keys = {
-                key for key in model_state_dict if ".lora_" in key
-            }
+            checkpoint_lora_keys = {key for key in model_state_dict if ".lora_" in key}
             if cfg.get("merge_lora_for_eval", False) and not checkpoint_lora_keys:
                 raise ValueError(
                     "The evaluation checkpoint contains no LoRA tensors. "

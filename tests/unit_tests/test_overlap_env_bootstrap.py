@@ -213,7 +213,9 @@ class TestOverlapEnvBootstrap(unittest.TestCase):
 
         self.worker.env_list[0].reset.assert_called_once_with()
         self.assertIs(outputs[0].obs, reset_obs)
-        self.assertTrue(torch.equal(outputs[0].dones, torch.zeros(2, 4, dtype=torch.bool)))
+        self.assertTrue(
+            torch.equal(outputs[0].dones, torch.zeros(2, 4, dtype=torch.bool))
+        )
 
     def test_scheduled_finish_does_not_consume_unused_reset_ids(self):
         """The following schedule block owns allocation of its initial IDs."""

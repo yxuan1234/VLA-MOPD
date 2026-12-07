@@ -105,9 +105,7 @@ class EnvOutput:
         )
         states = obs["states"] if "states" in obs else None
         teacher_ids = obs["teacher_ids"] if "teacher_ids" in obs else None
-        reset_state_ids = (
-            obs["reset_state_ids"] if "reset_state_ids" in obs else None
-        )
+        reset_state_ids = obs["reset_state_ids"] if "reset_state_ids" in obs else None
         task_descriptions = (
             list(obs["task_descriptions"])
             if "task_descriptions" in obs and obs["task_descriptions"] is not None
@@ -740,7 +738,6 @@ class EmbodiedRolloutResult:
             for i in range(split_size):
                 splited_trajectories[i].forward_inputs = splited_forward_inputs[i]
 
-
         for field_name in all_trajectory.__dataclass_fields__.keys():
             value = getattr(all_trajectory, field_name)
 
@@ -843,7 +840,6 @@ def convert_trajectories_to_batch(
             ]
             if tensors:
                 batch["forward_inputs"][key] = torch.cat(tensors, dim=1)
-
 
     # -------- tensor fields --------
     reference_trajectory = trajectories[0]

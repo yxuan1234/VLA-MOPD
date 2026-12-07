@@ -1,3 +1,17 @@
+# Copyright 2026 The RLinf Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -29,9 +43,7 @@ def test_train_auto_reset_uses_existing_reset_state_vector():
     env.update_reset_state_ids.assert_called_once_with()
     reset_kwargs = env.reset.call_args.kwargs
     np.testing.assert_array_equal(reset_kwargs["env_idx"], np.array([2]))
-    np.testing.assert_array_equal(
-        reset_kwargs["reset_state_ids"], np.array([110])
-    )
+    np.testing.assert_array_equal(reset_kwargs["reset_state_ids"], np.array([110]))
     assert obs == {"obs": "reset"}
     assert infos["final_observation"] == {"obs": "final"}
 

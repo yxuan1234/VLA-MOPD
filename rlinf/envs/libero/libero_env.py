@@ -500,9 +500,7 @@ class LiberoEnv(gym.Env):
                         "reset_state_id_filter contains IDs outside task_id_filter: "
                         f"{outside_task_filter[:10]}"
                     )
-            self._valid_reset_state_ids = np.asarray(
-                explicit_reset_ids, dtype=np.int64
-            )
+            self._valid_reset_state_ids = np.asarray(explicit_reset_ids, dtype=np.int64)
 
     def update_reset_state_ids(self):
         if self.is_eval or self.cfg.use_ordered_reset_state_ids:
@@ -743,9 +741,7 @@ class LiberoEnv(gym.Env):
             # ``reset_state_ids`` is mutated in-place by auto-reset.  A tensor
             # view created with ``as_tensor`` would retroactively change every
             # observation already collected in the current action chunk.
-            "reset_state_ids": torch.tensor(
-                self.reset_state_ids, dtype=torch.long
-            ),
+            "reset_state_ids": torch.tensor(self.reset_state_ids, dtype=torch.long),
         }
         teacher_ids = self._get_teacher_ids()
         if teacher_ids is not None:

@@ -191,9 +191,9 @@ def main(args):
                             + replan_idx
                         )
                         noise_rng = np.random.default_rng(noise_seed)
-                        noise = noise_rng.normal(
-                            size=action_noise_shape
-                        ).astype(np.float32)
+                        noise = noise_rng.normal(size=action_noise_shape).astype(
+                            np.float32
+                        )
                         replan_idx += 1
 
                     # infer the action

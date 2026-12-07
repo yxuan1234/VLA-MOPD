@@ -15,7 +15,6 @@
 import asyncio
 import copy
 import gc
-import os
 import time
 from typing import Any, Callable, Literal, Optional
 
@@ -46,9 +45,13 @@ class MultiStepRolloutWorker(Worker):
         self.algorithm_cfg = cfg.get("algorithm", {})
         if str(self.algorithm_cfg.get("loss_type", "")) == "embodied_opd":
             if self.algorithm_cfg.get("opd_occupancy", {}).get("enabled", False):
-                raise ValueError("Release OPD supports only online Student rollouts; set opd_occupancy.enabled=false.")
+                raise ValueError(
+                    "Release OPD supports only online Student rollouts; set opd_occupancy.enabled=false."
+                )
             if cfg.rollout.get("expert_model", None) is not None:
-                raise ValueError("Release OPD uses the Student to act; configure target policies under algorithm.opd_teachers.")
+                raise ValueError(
+                    "Release OPD uses the Student to act; configure target policies under algorithm.opd_teachers."
+                )
         self.model_cfg = cfg.rollout.model if self.only_eval else cfg.actor.model
         self.actor_group_name = (
             cfg.actor.get("group_name", None)
@@ -165,11 +168,7 @@ class MultiStepRolloutWorker(Worker):
                 )
 
             max_steps_per_rollout_epoch = int(block_cfg["max_steps_per_rollout_epoch"])
-            if (
-                max_steps_per_rollout_epoch
-                % self.model_cfg.num_action_chunks
-                != 0
-            ):
+            if max_steps_per_rollout_epoch % self.model_cfg.num_action_chunks != 0:
                 raise ValueError(
                     "rollout_epoch_schedule["
                     f"{block_idx}].max_steps_per_rollout_epoch="
@@ -213,7 +212,9 @@ class MultiStepRolloutWorker(Worker):
         for block_idx, raw_block in enumerate(raw_schedule):
             block_cfg = OmegaConf.to_container(raw_block, resolve=True)
             max_episode_steps = int(
-                block_cfg.get("max_episode_steps", block_cfg["max_steps_per_rollout_epoch"])
+                block_cfg.get(
+                    "max_episode_steps", block_cfg["max_steps_per_rollout_epoch"]
+                )
             )
             if max_episode_steps <= 0:
                 raise ValueError(
@@ -258,7 +259,6 @@ class MultiStepRolloutWorker(Worker):
             if self.cfg.runner.get("expert_ckpt_path", None):
                 expert_model_dict = torch.load(self.cfg.runner.expert_ckpt_path)
                 self.expert_model.load_state_dict(expert_model_dict)
-
 
         self.hf_model.eval()
         if self.expert_model is not None:
@@ -590,22 +590,21 @@ class MultiStepRolloutWorker(Worker):
                 f"Beta schedule {self._dagger_sampling_params['beta_schedule']} is not implemented"
             )
 
-
     @staticmethod
     def _to_cpu_nested(value: Any) -> Any:
         if isinstance(value, torch.Tensor):
             return value.detach().cpu().contiguous()
         if isinstance(value, dict):
-            return {key: MultiStepRolloutWorker._to_cpu_nested(item) for key, item in value.items()}
+            return {
+                key: MultiStepRolloutWorker._to_cpu_nested(item)
+                for key, item in value.items()
+            }
         if isinstance(value, list):
             return [MultiStepRolloutWorker._to_cpu_nested(item) for item in value]
         return value
 
-
     @staticmethod
-    def _replace_rows(
-        base: Any, replacement: Any, mask: torch.Tensor
-    ) -> Any:
+    def _replace_rows(base: Any, replacement: Any, mask: torch.Tensor) -> Any:
         """Replace selected batch rows with cached rows recursively."""
         if isinstance(base, torch.Tensor) and isinstance(replacement, torch.Tensor):
             if base.ndim == 0 or base.shape[0] != mask.numel():
@@ -637,9 +636,6 @@ class MultiStepRolloutWorker(Worker):
                 output[index] = replacement[index]
             return output
         return base
-
-
-
 
     @Worker.timer("predict")
     def predict(
@@ -961,7 +957,6 @@ class MultiStepRolloutWorker(Worker):
                 input_channel,
                 output_channel,
                 n_train_chunk_steps=n_train_chunk_steps,
-
             )
 
         if self.enable_offload:

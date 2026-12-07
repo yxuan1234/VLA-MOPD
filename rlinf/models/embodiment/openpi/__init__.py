@@ -53,11 +53,13 @@ def get_model(cfg: DictConfig, torch_dtype=None):
     # Check if this is a checkpoint directory (saved by FSDP)
     # OPD checkpoints are restored after PEFT injection; model_path stays the
     # original SFT base model.
-    restore_dir = download.maybe_download(str(cfg.get("checkpoint_path"))) if cfg.get("checkpoint_path") else checkpoint_dir
-    # Check for model_state_dict/full_weights.pt (direct checkpoint) or actor/model_state_dict/full_weights.pt (from runner)
-    full_weights_path = os.path.join(
-        restore_dir, "model_state_dict", "full_weights.pt"
+    restore_dir = (
+        download.maybe_download(str(cfg.get("checkpoint_path")))
+        if cfg.get("checkpoint_path")
+        else checkpoint_dir
     )
+    # Check for model_state_dict/full_weights.pt (direct checkpoint) or actor/model_state_dict/full_weights.pt (from runner)
+    full_weights_path = os.path.join(restore_dir, "model_state_dict", "full_weights.pt")
     actor_full_weights_path = os.path.join(
         restore_dir, "actor", "model_state_dict", "full_weights.pt"
     )

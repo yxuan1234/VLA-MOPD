@@ -494,8 +494,8 @@ class OpenPi0ForRLActionPrediction(PI0Pytorch, BasePolicy):
             images = [img.to(device) for img in images]
             img_masks = [m.to(device) for m in img_masks]
             state = state.to(device)
-            prefix_output, prefix_pad_masks, past_key_values = (
-                self._build_prefix_cache(images, img_masks, lang_tokens, lang_masks)
+            prefix_output, prefix_pad_masks, past_key_values = self._build_prefix_cache(
+                images, img_masks, lang_tokens, lang_masks
             )
             prefix_cache = {
                 "state": state,
